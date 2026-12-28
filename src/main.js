@@ -97,7 +97,7 @@ const mapa = [
 ];
 
 const tamanho = 1.8;
-const altura = 10.0;
+const altura = 1.56;
 
 const materialParede = new THREE.MeshStandardMaterial({
   color: 0x123f52,

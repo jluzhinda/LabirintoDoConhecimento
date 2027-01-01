@@ -52,8 +52,8 @@ const mapa = [
   "##........##..#.##....",
   "##.#########.#########"
 ];
-const tamanho = 200000.0;
-const altura = 2000000.0;
+const tamanho = 0.12;
+const altura = 0.28;
 const materialParede = new THREE.MeshStandardMaterial({
   color: 0x123f52,
   roughness: 0.85

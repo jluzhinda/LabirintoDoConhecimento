@@ -180,12 +180,14 @@ estiloBotoes.textContent = `
 
 document.head.appendChild(estiloBotoes);
 
-// MOSTRAR A PERGUNTA
-// MOSTRAR A PERGUNTA
+// MOSTRAR E CONTROLAR A PERGUNTA
+
+let respostaSelecionada = null;
 let perguntaRespondida = false;
 
 function mostrarPergunta() {
   perguntaRespondida = false;
+  respostaSelecionada = null;
 
   const mensagem = document.getElementById('mensagem-pergunta');
 
@@ -195,40 +197,60 @@ function mostrarPergunta() {
     opcao.disabled = false;
     opcao.style.opacity = '1';
     opcao.style.background = '#123f52';
-    opcao.style.border = '1px solid #e5ae43';
+    opcao.style.color = 'white';
+    opcao.style.border = '2px solid #e5ae43';
   });
 
   painelPergunta.style.display = 'block';
 }
 
-// VERIFICAR A RESPOSTA ESCOLHIDA
+// REGISTAR E VERIFICAR A ALTERNATIVA
 painelPergunta.querySelectorAll('.opcao-pergunta').forEach(botao => {
+
   botao.addEventListener('click', () => {
+
     if (perguntaRespondida) return;
 
     respostaSelecionada = botao.dataset.resposta;
 
-    // DESTACAR A ALTERNATIVA SELECIONADA
+    // LIMPAR O DESTAQUE ANTERIOR
+    painelPergunta.querySelectorAll('.opcao-pergunta').forEach(opcao => {
+      opcao.style.background = '#123f52';
+      opcao.style.color = 'white';
+      opcao.style.border = '2px solid #e5ae43';
+    });
+
+    // DESTACAR A ALTERNATIVA CLICADA
     botao.style.background = '#e5ae43';
     botao.style.color = '#000';
+    botao.style.border = '3px solid white';
+
+    const mensagem = document.getElementById('mensagem-pergunta');
 
     if (respostaSelecionada === 'B') {
+
       perguntaRespondida = true;
 
-      document.getElementById('mensagem-pergunta').textContent =
-        'Resposta correta! Podes continuar.';
+      mensagem.textContent = 'Resposta correta! Podes continuar.';
 
-      // ESCONDER O PAINEL APÓS UM PEQUENO INSTANTE
+      painelPergunta.querySelectorAll('.opcao-pergunta').forEach(opcao => {
+        opcao.disabled = true;
+      });
+
       setTimeout(() => {
         painelPergunta.style.display = 'none';
-      }, 700);
+      }, 1000);
 
     } else {
-      document.getElementById('mensagem-pergunta').textContent =
-        'Resposta incorreta. Tenta novamente.';
+
+      mensagem.textContent = 'Resposta incorreta. Tenta novamente.';
+
     }
+
   });
+
 });
+
 // 9. INICIAR A DETECAO DO CHAO
 renderer.xr.addEventListener('sessionstart', async () => {
   const session = renderer.xr.getSession();

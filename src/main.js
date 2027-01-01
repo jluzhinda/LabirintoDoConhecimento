@@ -181,29 +181,42 @@ estiloBotoes.textContent = `
 document.head.appendChild(estiloBotoes);
 
 // MOSTRAR A PERGUNTA
+// MOSTRAR A PERGUNTA
 function mostrarPergunta() {
+  respostaSelecionada = null;
+
+  const mensagem = document.getElementById('mensagem-pergunta');
+  mensagem.textContent = '';
+
+  painelPergunta.querySelectorAll('.opcao-pergunta').forEach(opcao => {
+    opcao.disabled = false;
+    opcao.style.opacity = '1';
+  });
+
   painelPergunta.style.display = 'block';
 }
 
-// GUARDAR A RESPOSTA ESCOLHIDA
-// GUARDAR A RESPOSTA ESCOLHIDA
-let respostaSelecionada = null;
+// VERIFICAR A RESPOSTA
 let perguntaRespondida = false;
 
 painelPergunta.querySelectorAll('.opcao-pergunta').forEach(botao => {
   botao.addEventListener('click', () => {
-
     if (perguntaRespondida) return;
 
     respostaSelecionada = botao.dataset.resposta;
 
-    // A resposta correta é a alternativa B
     if (respostaSelecionada === 'B') {
       perguntaRespondida = true;
-      painelPergunta.style.display = 'none';
-    }
 
-    // Se estiver errada, a pergunta continua visível.
+      document.getElementById('mensagem-pergunta').textContent =
+        'Resposta correta! Podes continuar.';
+
+      painelPergunta.style.display = 'none';
+
+    } else {
+      document.getElementById('mensagem-pergunta').textContent =
+        'Resposta incorreta. Tenta novamente.';
+    }
   });
 });
 // 9. INICIAR A DETECAO DO CHAO

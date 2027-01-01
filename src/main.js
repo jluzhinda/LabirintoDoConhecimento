@@ -52,8 +52,8 @@ const mapa = [
   "##........##..#.##....",
   "##.#########.#########"
 ];
-const tamanho = 0.12;
-const altura = 0.28;
+const tamanho = 200000.0;
+const altura = 2000000.0;
 const materialParede = new THREE.MeshStandardMaterial({
   color: 0x123f52,
   roughness: 0.85
@@ -106,12 +106,108 @@ scene.add(controller);
 let hitTestSource = null;
 let referenceSpace = null;
 let mazePlaced = false;
+// 9.1. CRIAR O PAINEL DA PRIMEIRA PERGUNTA
+const painelPergunta = document.createElement('div');
+
+painelPergunta.style.cssText = `
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 420px;
+  padding: 20px;
+  background: rgba(10, 25, 40, 0.95);
+  color: white;
+  border: 2px solid #e5ae43;
+  border-radius: 15px;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  display: none;
+  pointer-events: auto;
+`;
+
+painelPergunta.innerHTML = `
+  <h2 style="color:#e5ae43; margin-bottom:15px;">
+    Desafio de Angola
+  </h2>
+
+  <p style="font-size:18px; margin-bottom:18px;">
+    Em que data Angola proclamou a sua independência?
+  </p>
+
+  <div id="alternativas">
+    <button data-resposta="A" class="opcao-pergunta">
+      A) 4 de Fevereiro de 1961
+    </button>
+
+    <button data-resposta="B" class="opcao-pergunta">
+      B) 11 de Novembro de 1975
+    </button>
+
+    <button data-resposta="C" class="opcao-pergunta">
+      C) 25 de Maio de 1975
+    </button>
+  </div>
+
+  <p id="mensagem-pergunta" style="margin-top:12px;"></p>
+`;
+
+document.body.appendChild(painelPergunta);
+
+// ESTILO DOS BOTÕES
+const estiloBotoes = document.createElement('style');
+
+estiloBotoes.textContent = `
+  .opcao-pergunta {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #e5ae43;
+    border-radius: 8px;
+    background: #123f52;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .opcao-pergunta:active {
+    background: #245e72;
+  }
+`;
+
+document.head.appendChild(estiloBotoes);
+
+// MOSTRAR A PERGUNTA
+function mostrarPergunta() {
+  painelPergunta.style.display = 'block';
+}
+
+// GUARDAR A RESPOSTA ESCOLHIDA
+let respostaSelecionada = null;
+
+painelPergunta.querySelectorAll('.opcao-pergunta').forEach(botao => {
+  botao.addEventListener('click', () => {
+    respostaSelecionada = botao.dataset.resposta;
+
+    document.getElementById('mensagem-pergunta').textContent =
+      'Resposta registada. Podes continuar.';
+
+    painelPergunta.querySelectorAll('.opcao-pergunta').forEach(opcao => {
+      opcao.disabled = true;
+      opcao.style.opacity = '0.6';
+    });
+  });
+});
 // 9. INICIAR A DETECAO DO CHAO
 renderer.xr.addEventListener('sessionstart', async () => {
   const session = renderer.xr.getSession();
   mazePlaced = false;
   mazeGroup.visible = false;
   reticle.visible = false;
+  
   try {
     const viewerSpace = await session.requestReferenceSpace('viewer');
     hitTestSource = await session.requestHitTestSource({
@@ -130,6 +226,7 @@ controller.addEventListener('select', () => {
   mazeGroup.visible = true;
   mazePlaced = true;
   reticle.visible = false;
+  mostrarPergunta();
 });
 // 11. ATUALIZAR A REALIDADE AUMENTADA
 renderer.setAnimationLoop((timestamp, frame) => {

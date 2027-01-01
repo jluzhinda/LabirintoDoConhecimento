@@ -182,28 +182,35 @@ document.head.appendChild(estiloBotoes);
 
 // MOSTRAR A PERGUNTA
 // MOSTRAR A PERGUNTA
+let perguntaRespondida = false;
+
 function mostrarPergunta() {
-  respostaSelecionada = null;
+  perguntaRespondida = false;
 
   const mensagem = document.getElementById('mensagem-pergunta');
+
   mensagem.textContent = '';
 
   painelPergunta.querySelectorAll('.opcao-pergunta').forEach(opcao => {
     opcao.disabled = false;
     opcao.style.opacity = '1';
+    opcao.style.background = '#123f52';
+    opcao.style.border = '1px solid #e5ae43';
   });
 
   painelPergunta.style.display = 'block';
 }
 
-// VERIFICAR A RESPOSTA
-let perguntaRespondida = false;
-
+// VERIFICAR A RESPOSTA ESCOLHIDA
 painelPergunta.querySelectorAll('.opcao-pergunta').forEach(botao => {
   botao.addEventListener('click', () => {
     if (perguntaRespondida) return;
 
     respostaSelecionada = botao.dataset.resposta;
+
+    // DESTACAR A ALTERNATIVA SELECIONADA
+    botao.style.background = '#e5ae43';
+    botao.style.color = '#000';
 
     if (respostaSelecionada === 'B') {
       perguntaRespondida = true;
@@ -211,7 +218,10 @@ painelPergunta.querySelectorAll('.opcao-pergunta').forEach(botao => {
       document.getElementById('mensagem-pergunta').textContent =
         'Resposta correta! Podes continuar.';
 
-      painelPergunta.style.display = 'none';
+      // ESCONDER O PAINEL APÓS UM PEQUENO INSTANTE
+      setTimeout(() => {
+        painelPergunta.style.display = 'none';
+      }, 700);
 
     } else {
       document.getElementById('mensagem-pergunta').textContent =
